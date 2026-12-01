@@ -12,7 +12,7 @@
   "scripts": {
     "build": "tsc",
     "lint": "biome ci",
-    "test": "node --run build && eslint src"
+    "test": "node --run build && eslint --flag unstable_native_nodejs_ts_config src"
   },
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.4.1",
