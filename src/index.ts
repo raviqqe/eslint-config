@@ -1,3 +1,4 @@
+import { fixupConfigRules } from "@eslint/compat";
 import js from "@eslint/js";
 import comments from "@eslint-community/eslint-plugin-eslint-comments/configs";
 import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
@@ -12,15 +13,17 @@ import typescript, { type ConfigWithExtends } from "typescript-eslint";
 const configurations: ConfigWithExtends[] = [
   js.configs.recommended,
   (comments as { recommended: ConfigWithExtends }).recommended,
-  ...["recommended", "jsx-runtime"].map((name) => {
-    const config = react.configs.flat[name];
+  ...fixupConfigRules(
+    ["recommended", "jsx-runtime"].map((name) => {
+      const config = react.configs.flat[name];
 
-    if (!config) {
-      throw new Error(`React config "${name}" not found.`);
-    }
+      if (!config) {
+        throw new Error(`React config "${name}" not found.`);
+      }
 
-    return config;
-  }),
+      return config;
+    }),
+  ),
   importX.flatConfigs.errors,
   importX.flatConfigs.warnings,
   importX.flatConfigs.typescript,
